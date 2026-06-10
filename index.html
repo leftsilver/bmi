@@ -1,0 +1,55 @@
+import React, { useState } from "react";
+
+function App() {
+  const [height, setHeight] = useState("");
+  const [weight, setWeight] = useState("");
+  const [bmi, setBmi] = useState(null);
+  const [status, setStatus] = useState("");
+
+  const calculateBMI = () => {
+    if (!height || !weight) return;
+    const h = parseFloat(height) / 100; // cm → m
+    const w = parseFloat(weight);
+
+    if (h <= 0 || w <= 0) {
+      setBmi(null);
+      setStatus("잘못된 입력");
+      return;
+    }
+
+    const bmiValue = (w / (h * h)).toFixed(2);
+    setBmi(bmiValue);
+
+    if (bmiValue < 18.5) setStatus("저체중");
+    else if (bmiValue < 23) setStatus("정상");
+    else if (bmiValue < 25) setStatus("과체중");
+    else setStatus("비만");
+  };
+
+  return (
+    <div style={{ textAlign: "center", marginTop: "50px" }}>
+      <h1>🧮 BMI 계산기</h1>
+      <input
+        type="number"
+        placeholder="키(cm)"
+        value={height}
+        onChange={(e) => setHeight(e.target.value)}
+      />
+      <input
+        type="number"
+        placeholder="몸무게(kg)"
+        value={weight}
+        onChange={(e) => setWeight(e.target.value)}
+      />
+      <button onClick={calculateBMI}>계산하기</button>
+
+      {bmi && (
+        <p>
+          BMI: {bmi} ({status})
+        </p>
+      )}
+    </div>
+  );
+}
+
+export default App;
